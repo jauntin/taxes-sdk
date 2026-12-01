@@ -1,6 +1,6 @@
 # Taxes SDK
 
-Laravel package wrap Taxes microservice HTTP API (local API on port 8011). Consumer apps (`gbli-events/backend`, `gatherguard/backend`) install from GitHub VCS.
+Laravel package wrap Taxes microservice HTTP API. Consumer apps (`gbli-events/backend`, `gatherguard/backend`) install from GitHub VCS.
 
 - v1, `TaxesFacade`: tax calc + municipal location lookup (`/api/v1/taxes/...`).
 - v2, `TaxesFacadeV2`: Kentucky LGPT jurisdiction lookup (`/api/v2/ky/lgpt/lookup`).
@@ -13,12 +13,8 @@ Cacheable client proxy every call through `__call`, cache by method name + seria
 
 ## Commands
 
-Run inside app container at `/workspace/taxes-sdk`:
-
 - `composer test`
 - `composer analyze` (Pint check, then PHPStan level 8 on `src`)
-
-`composer.lock` and `vendor/` gitignored. "Composer detected issues in your platform" error = `vendor/` built on different PHP. Run `composer update` in container.
 
 ## Tests and CI
 
